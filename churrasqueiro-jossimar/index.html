@@ -49,8 +49,8 @@
   .vb{border:2px solid transparent!important;background:linear-gradient(var(--card),var(--card)) padding-box,var(--vivid) border-box!important}
 
   /* Topo */
-  header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,backdrop-filter .3s}
-  header.scrolled{background:rgba(10,7,6,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s}
+  header.scrolled{background:rgba(10,7,6,.95);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
   .logo{font-family:Oswald,sans-serif;font-weight:700;font-size:1.3rem;text-transform:uppercase;letter-spacing:.06em}
   .logo span{color:var(--red)}
@@ -65,7 +65,9 @@
       radial-gradient(ellipse at 75% 60%,#5a1408 0%,#1c0806 45%,#0a0706 75%);
       background-size:cover;background-position:center}
   .hero-glow{position:absolute;left:0;right:0;bottom:-20%;height:60%;z-index:-1;background:radial-gradient(ellipse at 50% 100%,rgba(255,90,20,.35),transparent 65%);pointer-events:none}
-  #embers{position:absolute;inset:0;z-index:-1;pointer-events:none}
+  #embers{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+  #embers i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#ffb347;box-shadow:0 0 6px 2px rgba(255,110,20,.8);opacity:0;animation:rise linear infinite}
+  @keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}100%{transform:translate(var(--dx),-95vh);opacity:0}}
   .hero h1{font-size:clamp(2.8rem,8vw,6rem);margin:.25em 0 .3em;max-width:12ch}
   .hero p.lead{font-size:clamp(1.05rem,1.6vw,1.25rem);color:var(--muted);max-width:52ch;margin-bottom:2.2rem}
   .hero-ctas{display:flex;flex-wrap:wrap;gap:14px}
@@ -215,7 +217,7 @@
 <section class="hero">
   <div class="hero-bg"></div>
   <div class="hero-glow"></div>
-  <canvas id="embers"></canvas>
+  <div id="embers" aria-hidden="true"></div>
   <div class="wrap">
     <div class="eyebrow">Churrasqueiro para eventos · Castelo, ES</div>
     <h1>Seu evento merece <span class="fire-text">brasa de verdade</span></h1>
@@ -468,25 +470,13 @@ document.querySelectorAll("[data-count]").forEach(el=>{
   (function tick(t){ const p=Math.min(1,(t-t0)/dur); el.textContent=Math.round(end*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(tick); })(t0);
 });
 
-/* Brasas subindo */
+/* Brasas subindo (só CSS, sem canvas) */
 (function(){
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const c=document.getElementById("embers"), x=c.getContext("2d"); let W,H,ps=[];
-  function rs(){ W=c.width=c.offsetWidth*devicePixelRatio; H=c.height=c.offsetHeight*devicePixelRatio; }
-  rs(); addEventListener("resize",rs);
-  const N = innerWidth<700?35:70;
-  function mk(){ return {x:Math.random()*W, y:H+Math.random()*H*.5, r:(Math.random()*2+.6)*devicePixelRatio, vy:(Math.random()*.8+.4)*devicePixelRatio, vx:(Math.random()-.5)*.4*devicePixelRatio, a:Math.random()*.6+.4, h:Math.random()*30+10}; }
-  for(let i=0;i<N;i++){ const p=mk(); p.y=Math.random()*H; ps.push(p); }
-  (function loop(){
-    x.clearRect(0,0,W,H);
-    ps.forEach((p,i)=>{
-      p.y-=p.vy; p.x+=p.vx+Math.sin(p.y/40)*.3; p.a-=.0015;
-      if(p.y<-10||p.a<=0) ps[i]=mk();
-      x.beginPath(); x.arc(p.x,p.y,p.r,0,Math.PI*2);
-      x.fillStyle=`hsla(${p.h},100%,60%,${p.a})`; x.shadowBlur=12; x.shadowColor=`hsla(${p.h},100%,50%,1)`; x.fill();
-    });
-    requestAnimationFrame(loop);
-  })();
+  const box=document.getElementById("embers"), n=innerWidth<700?16:28;
+  for(let k=0;k<n;k++){ const e=document.createElement("i"), sz=(Math.random()*3+2).toFixed(1);
+    e.style.cssText=`left:${(Math.random()*100).toFixed(1)}%;width:${sz}px;height:${sz}px;--dx:${(Math.random()*80-40).toFixed(0)}px;animation-duration:${(Math.random()*6+6).toFixed(1)}s;animation-delay:-${(Math.random()*10).toFixed(1)}s`;
+    box.appendChild(e); }
 })();
 </script>
 </body>
