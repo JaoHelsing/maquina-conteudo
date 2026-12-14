@@ -105,6 +105,12 @@
   .card h3{font-size:1.3rem;margin-bottom:.5em}
   .card p{color:var(--muted);font-size:.95rem}
 
+  /* Área de atendimento */
+  .area{display:flex;align-items:center;gap:16px;margin-top:22px;border-radius:10px;padding:20px 24px;color:var(--muted)}
+  .area strong{color:var(--text)}
+  .area svg{width:30px;height:30px;flex:none;color:var(--yellow)}
+  .card.note h3{color:var(--gold)}
+
   /* Galeria */
   .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;grid-auto-flow:dense;gap:12px}
   .g-item{position:relative;border-radius:10px;overflow:hidden;background:var(--card);cursor:zoom-in;border:2px solid var(--ember);box-shadow:0 0 0 1px rgba(255,210,31,.25)}
@@ -248,7 +254,7 @@
       <div class="facts">
         <div class="fact vb"><strong class="fire-text">500+</strong><span>eventos</span></div>
         <div class="fact vb"><strong class="fire-text">10+</strong><span>anos de brasa</span></div>
-        <div class="fact vb"><strong class="fire-text">ES</strong><span>Castelo e região</span></div>
+        <div class="fact vb"><strong class="fire-text">ES</strong><span>Castelo e sul do ES</span></div>
       </div>
     </div>
   </div>
@@ -302,6 +308,43 @@
   </div>
 </section>
 
+<!-- O QUE ESTÁ INCLUSO -->
+<section id="servico">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">O serviço</div>
+      <h2>O que está <span class="fire-text">incluso</span></h2>
+      <p>Tudo o que o Jossimar leva para o seu evento e como cada orçamento é montado.</p>
+    </div>
+    <div class="cards">
+      <div class="card vb reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l9-9"/><path d="M14.5 3.5l6 6-8 8-6-6z"/></svg></div>
+        <h3>Kit profissional</h3>
+        <p>Facas e tábua próprias, além de todos os utensílios necessários para preparar e servir o churrasco.</p>
+      </div>
+      <div class="card vb reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2l1.5 4h9L18 2"/><path d="M4 6h16l-1.5 14a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2z"/></svg></div>
+        <h3>Compra das carnes</h3>
+        <p>Se preferir, ele cuida da compra das carnes com fornecedores parceiros. Ou você providencia, como achar melhor.</p>
+      </div>
+      <div class="card vb reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
+        <h3>Equipe sob medida</h3>
+        <p>O número de ajudantes é definido conforme a quantidade de convidados e já vem detalhado no orçamento.</p>
+      </div>
+      <div class="card vb reveal note">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg></div>
+        <h3>Do local do evento</h3>
+        <p>A churrasqueira, os espetos e a estrutura do espaço ficam por conta de quem contrata. Na dúvida, é só perguntar no orçamento.</p>
+      </div>
+    </div>
+    <div class="area vb reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      <div><strong>Área de atendimento:</strong> Castelo e região. Demais cidades do sul do Espírito Santo também são atendidas, com taxa de deslocamento.</div>
+    </div>
+  </div>
+</section>
+
 <!-- COMO FUNCIONA -->
 <section class="why">
   <div class="wrap">
@@ -312,7 +355,7 @@
     </div>
     <div class="steps">
       <div class="step vb reveal"><h3>Chame no WhatsApp</h3><p>Clique em qualquer botão desta página e fale direto com o Jossimar.</p></div>
-      <div class="step vb reveal"><h3>Conte sobre o evento</h3><p>Data, local, número de convidados e o tipo de festa.</p></div>
+      <div class="step vb reveal"><h3>Conte sobre o evento</h3><p>Data, cidade, número de convidados e o tipo de festa.</p></div>
       <div class="step vb reveal"><h3>Receba o orçamento</h3><p>Uma proposta sob medida para o seu evento.</p></div>
       <div class="step vb reveal"><h3>Aproveite a festa</h3><p>No dia, a churrasqueira é com ele. Você só curte.</p></div>
     </div>
