@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jossimar Davel · Churrasqueiro para Eventos</title>
+<meta name="description" content="Churrasco profissional para o seu evento. Mais de 500 eventos realizados e mais de 10 anos de experiência. Orçamento pelo WhatsApp.">
+<meta property="og:title" content="Jossimar Davel · Churrasqueiro para Eventos">
+<meta property="og:description" content="Mais de 500 eventos e 10 anos de brasa. Peça seu orçamento pelo WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/hero.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#0a0706">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0706; --bg2:#120c0a; --card:#171010; --line:#2a1a16;
+    --red:#d7261e; --red2:#a3140f; --ember:#ff7a1a; --gold:#ffb347;
+    --text:#f4ece8; --muted:#b9a8a2;
+    --wa:#25d366; --yellow:#ffc400; --yellow2:#ffe45c;
+    --vivid:linear-gradient(135deg,#ff2a1f 0%,#ff7a1a 50%,#ffd21f 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1120px,92%);margin:0 auto}
+  h1,h2,h3,.display{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;line-height:1.05}
+  .eyebrow{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.25em;font-size:.8rem;color:var(--ember)}
+  section{padding:96px 0;position:relative}
+  .fire-text{background:linear-gradient(180deg,var(--gold) 0%,var(--ember) 45%,var(--red) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* Botões */
+  .btn{display:inline-flex;align-items:center;gap:.6em;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.08em;font-weight:600;font-size:1.05rem;padding:1em 1.8em;border-radius:6px;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer}
+  .btn-fire{background:linear-gradient(180deg,var(--yellow2) 0%,var(--yellow) 55%,#ff9f0a 100%);color:#1a0d05;border:2px solid #fff27a;box-shadow:0 0 0 3px rgba(255,61,31,.55),0 12px 34px -8px rgba(255,196,0,.6)}
+  .btn-fire:hover{transform:translateY(-2px);box-shadow:0 0 0 3px rgba(255,61,31,.9),0 18px 44px -8px rgba(255,196,0,.8)}
+  .btn-ghost{border:2px solid var(--ember);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--ember);color:var(--gold)}
+  .btn svg{width:1.3em;height:1.3em;flex:none}
+
+  /* Borda vibrante (degradê vermelho → laranja → amarelo) */
+  .vb{border:2px solid transparent!important;background:linear-gradient(var(--card),var(--card)) padding-box,var(--vivid) border-box!important}
+
+  /* Topo */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,backdrop-filter .3s}
+  header.scrolled{background:rgba(10,7,6,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{font-family:Oswald,sans-serif;font-weight:700;font-size:1.3rem;text-transform:uppercase;letter-spacing:.06em}
+  .logo span{color:var(--red)}
+  .nav-cta{font-size:.85rem;padding:.7em 1.2em}
+
+  /* Hero */
+  .hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;z-index:-2;background:
+      linear-gradient(90deg,rgba(10,7,6,.96) 0%,rgba(10,7,6,.75) 45%,rgba(10,7,6,.35) 100%),
+      linear-gradient(0deg,var(--bg) 0%,transparent 40%),
+      var(--hero-img, radial-gradient(ellipse at 75% 60%,#5a1408 0%,#1c0806 45%,var(--bg) 75%));
+      background-size:cover;background-position:center}
+  .hero-glow{position:absolute;left:0;right:0;bottom:-20%;height:60%;z-index:-1;background:radial-gradient(ellipse at 50% 100%,rgba(255,90,20,.35),transparent 65%);pointer-events:none}
+  #embers{position:absolute;inset:0;z-index:-1;pointer-events:none}
+  .hero h1{font-size:clamp(2.8rem,8vw,6rem);margin:.25em 0 .3em;max-width:12ch}
+  .hero p.lead{font-size:clamp(1.05rem,1.6vw,1.25rem);color:var(--muted);max-width:52ch;margin-bottom:2.2rem}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px}
+  .hero-stats{display:flex;gap:16px;margin-top:3.5rem;flex-wrap:wrap}
+  .hero-stats>div{border-radius:10px;padding:16px 22px;flex:1 1 150px;max-width:230px;box-shadow:0 10px 30px -12px rgba(255,90,20,.5)}
+  .hero-stats strong{display:block;font-family:Oswald,sans-serif;font-size:2.4rem;line-height:1}
+  .hero-stats>div>span{font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+
+  /* Faixa */
+  .strip{background:linear-gradient(90deg,var(--red2),var(--red),var(--ember),var(--red),var(--red2));padding:16px 0;overflow:hidden;white-space:nowrap}
+  .strip-track{display:inline-block;animation:marquee 30s linear infinite;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.15em;font-size:1.1rem;font-weight:600}
+  .strip-track span{margin:0 1.6rem}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+
+  /* Sobre */
+  .about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
+  .about-photo{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:var(--card)}
+  .about-photo img{width:100%;height:100%;object-fit:cover}
+  .about-photo::after{content:"";position:absolute;inset:0;border:2px solid var(--ember);border-radius:10px;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,210,31,.4)}
+  .bio-card{border-radius:12px;padding:28px 28px 8px;margin-bottom:14px}
+  .about-badge{position:absolute;right:-18px;bottom:28px;background:var(--red);border:2px solid var(--yellow);padding:16px 20px;border-radius:8px;box-shadow:0 20px 40px -10px rgba(0,0,0,.7);text-align:center}
+  .about-badge strong{font-family:Oswald,sans-serif;font-size:2.2rem;line-height:1;display:block}
+  .about-badge span{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em}
+  .about h2{font-size:clamp(2.2rem,4.5vw,3.4rem);margin:.4em 0 .6em}
+  .about p{color:var(--muted);margin-bottom:1.1em;font-size:1.05rem}
+  .about p strong{color:var(--text)}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .fact{border-radius:10px;padding:18px 16px}
+  .fact strong{font-family:Oswald,sans-serif;font-size:1.9rem;display:block;line-height:1.1}
+  .fact span{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+
+  /* Diferenciais */
+  .why{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .section-head{text-align:center;max-width:680px;margin:0 auto 56px}
+  .section-head h2{font-size:clamp(2.1rem,4.5vw,3.2rem);margin:.35em 0 .4em}
+  .section-head p{color:var(--muted)}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:30px 24px;transition:transform .25s,border-color .25s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -14px rgba(255,122,26,.55)}
+  .card .ico{width:48px;height:48px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(215,38,30,.25),rgba(255,122,26,.15));margin-bottom:18px}
+  .card .ico svg{width:26px;height:26px;stroke:var(--ember)}
+  .card h3{font-size:1.3rem;margin-bottom:.5em}
+  .card p{color:var(--muted);font-size:.95rem}
+
+  /* Galeria */
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;grid-auto-flow:dense;gap:12px}
+  .g-item{position:relative;border-radius:10px;overflow:hidden;background:var(--card);cursor:zoom-in;border:2px solid var(--ember);box-shadow:0 0 0 1px rgba(255,210,31,.25)}
+  .g-item:hover{border-color:var(--yellow)}
+  .g-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s,filter .4s;filter:saturate(1.05) contrast(1.05)}
+  .g-item:hover img{transform:scale(1.06)}
+  .g-item::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,7,6,.55),transparent 50%);opacity:0;transition:opacity .3s}
+  .g-item:hover::after{opacity:1}
+  .g-item.tall{grid-row:span 2}
+  .g-item.wide{grid-column:span 2}
+  .g-empty{display:grid;place-items:center;color:#5c4640;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.15em;font-size:.8rem;border:1px dashed #3a2520}
+  .gallery-cta{text-align:center;margin-top:44px}
+
+  /* Lightbox */
+  .lb{position:fixed;inset:0;background:rgba(5,3,3,.94);display:none;align-items:center;justify-content:center;z-index:100;padding:24px}
+  .lb.open{display:flex}
+  .lb img{max-height:88vh;max-width:92vw;border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.8)}
+  .lb button{position:absolute;background:none;border:0;color:#fff;font-size:2.4rem;cursor:pointer;padding:10px 16px;opacity:.8}
+  .lb button:hover{opacity:1;color:var(--ember)}
+  .lb .close{top:10px;right:14px}
+  .lb .prev{left:10px;top:50%;transform:translateY(-50%)}
+  .lb .next{right:10px;top:50%;transform:translateY(-50%)}
+
+  /* Como funciona */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+  .step{position:relative;padding:28px 22px;border-radius:10px}
+  .step::before{counter-increment:s;content:"0" counter(s);font-family:Oswald,sans-serif;font-size:3rem;font-weight:700;color:transparent;-webkit-text-stroke:1px rgba(255,122,26,.6);display:block;line-height:1;margin-bottom:12px}
+  .step h3{font-size:1.2rem;margin-bottom:.4em}
+  .step p{color:var(--muted);font-size:.95rem}
+
+  /* CTA final */
+  .final{text-align:center;overflow:hidden}
+  .final::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 120%,rgba(255,90,20,.45),rgba(215,38,30,.15) 40%,transparent 70%)}
+  .final h2{font-size:clamp(2.4rem,6vw,4.5rem);margin:.3em auto .4em;max-width:16ch}
+  .final p{color:var(--muted);max-width:50ch;margin:0 auto 2.4rem;font-size:1.1rem}
+  .phone{margin-top:1.4rem;color:var(--muted);font-size:.95rem}
+  .phone a{color:var(--text);border-bottom:1px solid var(--ember)}
+
+  /* Instagram */
+  .insta{padding:0 0 96px}
+  .insta-card{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;border-radius:16px;padding:32px 36px}
+  .insta-left{display:flex;align-items:center;gap:22px}
+  .ig-logo{width:72px;height:72px;border-radius:20px;flex:none;display:grid;place-items:center;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+  .ig-logo svg{width:42px;height:42px}
+  .insta h3{font-size:clamp(1.5rem,3vw,2rem)}
+  .insta .handle{color:var(--gold);font-weight:600;font-size:1.1rem}
+  .btn-ig{background:linear-gradient(90deg,#f58529,#dd2a7b,#8134af);color:#fff;border:2px solid #ffd21f}
+  .btn-ig:hover{transform:translateY(-2px);box-shadow:0 14px 36px -10px rgba(221,42,123,.7)}
+
+  footer{border-top:1px solid var(--line);padding:32px 0;color:#7d6a64;font-size:.85rem}
+  .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+  .foot a:hover{color:var(--gold)}
+
+  /* WhatsApp flutuante */
+  .wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .wa-float svg{width:34px;height:34px;fill:#fff}
+  .wa-float::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--wa);animation:pulse 2.2s ease-out infinite;z-index:-1}
+  @keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.7);opacity:0}}
+
+  /* Revelar ao rolar */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    section{padding:72px 0}
+    .about-grid{grid-template-columns:1fr;gap:40px}
+    .about-photo{max-width:440px;margin:0 auto;width:100%}
+    .about-badge{right:12px}
+    .cards,.steps{grid-template-columns:repeat(2,1fr)}
+    .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}
+    .nav-cta{display:none}
+    .insta-card{padding:26px 22px}.insta-card .btn{width:100%;justify-content:center}
+  }
+  @media (max-width:520px){
+    .cards,.steps{grid-template-columns:1fr}
+    .facts{grid-template-columns:1fr 1fr 1fr;gap:8px}
+    .fact{padding:14px 10px}.fact strong{font-size:1.5rem}
+    .hero-stats{gap:24px}
+    .hero-ctas .btn{width:100%;justify-content:center}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#" class="logo">Jossimar <span>Davel</span></a>
+    <a class="btn btn-fire nav-cta" data-wa href="#">Pedir orçamento</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+  <canvas id="embers"></canvas>
+  <div class="wrap">
+    <div class="eyebrow">Churrasqueiro para eventos · Castelo, ES</div>
+    <h1>Seu evento merece <span class="fire-text">brasa de verdade</span></h1>
+    <p class="lead">Churrasco profissional do começo ao fim, para você receber bem os seus convidados e aproveitar a festa sem se preocupar com a churrasqueira.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-fire" data-wa href="#">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.1 1.3 15.2 0 12 0 5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4z"/></svg>
+        Fazer orçamento no WhatsApp
+      </a>
+      <a class="btn btn-ghost" href="#trabalhos">Ver trabalhos</a>
+    </div>
+    <div class="hero-stats">
+      <div class="vb"><strong class="fire-text"><span data-count="500">500</span>+</strong><span>eventos realizados</span></div>
+      <div class="vb"><strong class="fire-text"><span data-count="10">10</span>+</strong><span>anos de experiência</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true">
+  <div class="strip-track">
+    <span>🔥 Casamentos</span><span>Aniversários</span><span>🔥 Eventos</span><span>Festas de fim de ano</span><span>🔥 Casamentos</span><span>Aniversários</span><span>🔥 Eventos</span><span>Festas de fim de ano</span>
+    <span>🔥 Casamentos</span><span>Aniversários</span><span>🔥 Eventos</span><span>Festas de fim de ano</span><span>🔥 Casamentos</span><span>Aniversários</span><span>🔥 Eventos</span><span>Festas de fim de ano</span>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section class="about" id="sobre">
+  <div class="wrap about-grid">
+    <div class="about-photo reveal">
+      <img src="img/jossimar.jpg" alt="Jossimar Davel Menário na churrasqueira" onerror="this.parentNode.classList.add('g-empty');this.remove()">
+      <div class="about-badge"><strong>10+</strong><span>anos de brasa</span></div>
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">Quem comanda a brasa</div>
+      <h2>Jossimar <span class="fire-text">Davel Menário</span></h2>
+      <div class="bio-card vb">
+      <p>Aos <strong>36 anos</strong>, Jossimar já soma <strong>mais de uma década</strong> de churrasqueira em eventos e <strong>mais de 500 festas realizadas</strong>. Cada uma delas tratada com o mesmo compromisso: carne no ponto certo, servida no tempo certo, e um trabalho organizado do primeiro corte ao último espeto.</p>
+      <p>Para ele, churrasco de evento não é improviso. É um serviço profissional, feito para que o anfitrião possa fazer o que realmente importa: <strong>aproveitar a festa junto com os convidados</strong>.</p>
+      <p>Você cuida do evento. O fogo fica com o Jossimar.</p>
+      </div>
+      <div class="facts">
+        <div class="fact vb"><strong class="fire-text">500+</strong><span>eventos</span></div>
+        <div class="fact vb"><strong class="fire-text">10+</strong><span>anos de brasa</span></div>
+        <div class="fact vb"><strong class="fire-text">ES</strong><span>Castelo e região</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section class="why">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Por que contratar</div>
+      <h2>Churrasco tratado como <span class="fire-text">profissão</span></h2>
+      <p>Experiência de quem já passou por centenas de eventos e sabe o que faz uma festa dar certo.</p>
+    </div>
+    <div class="cards">
+      <div class="card vb reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 3 4 4.5 4 8.5a4 4 0 0 1-8 0c0-1.5.5-2.5 1.5-3.5C9.5 9 11 9 11 6c0 0 1-1 1-4z"/><path d="M6 15a6 6 0 0 0 12 0"/></svg></div>
+        <h3>Ponto certo</h3>
+        <p>Domínio do fogo e do tempo de cada corte, para a carne chegar suculenta à mesa.</p>
+      </div>
+      <div class="card vb reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h3>Pontualidade</h3>
+        <p>Compromisso com o horário do seu evento, do início ao encerramento.</p>
+      </div>
+      <div class="card vb reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div>
+        <h3>Organização</h3>
+        <p>Churrasqueira limpa, serviço em ritmo e tudo sob controle durante a festa.</p>
+      </div>
+      <div class="card vb reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
+        <h3>Experiência</h3>
+        <p>Mais de 500 eventos: de festas em família a casamentos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section id="trabalhos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Trabalhos</div>
+      <h2>Direto da <span class="fire-text">churrasqueira</span></h2>
+      <p>Um pouco dos eventos e dos cortes que saem da brasa.</p>
+    </div>
+    <div class="gallery" id="gallery"></div>
+    <div class="gallery-cta reveal">
+      <a class="btn btn-fire" data-wa href="#">Quero esse churrasco no meu evento</a>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="why">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Como contratar</div>
+      <h2>Do primeiro contato à <span class="fire-text">festa pronta</span></h2>
+      <p>Todos os orçamentos são feitos pelo WhatsApp, de forma rápida e personalizada.</p>
+    </div>
+    <div class="steps">
+      <div class="step vb reveal"><h3>Chame no WhatsApp</h3><p>Clique em qualquer botão desta página e fale direto com o Jossimar.</p></div>
+      <div class="step vb reveal"><h3>Conte sobre o evento</h3><p>Data, local, número de convidados e o tipo de festa.</p></div>
+      <div class="step vb reveal"><h3>Receba o orçamento</h3><p>Uma proposta sob medida para o seu evento.</p></div>
+      <div class="step vb reveal"><h3>Aproveite a festa</h3><p>No dia, a churrasqueira é com ele. Você só curte.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="final">
+  <div class="wrap reveal">
+    <div class="eyebrow">Agenda aberta</div>
+    <h2>Vai ter evento? <span class="fire-text">Acende o fogo.</span></h2>
+    <p>Garanta a data do seu evento. Peça agora o seu orçamento sem compromisso pelo WhatsApp.</p>
+    <a class="btn btn-fire" data-wa href="#">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.1 1.3 15.2 0 12 0 5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4z"/></svg>
+      Pedir orçamento agora
+    </a>
+    <div class="phone">ou ligue/mande mensagem: <a data-wa href="#">(28) 99949-5541</a></div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="insta">
+  <div class="wrap reveal">
+    <div class="insta-card vb">
+      <div class="insta-left">
+        <div class="ig-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff" stroke="none"/></svg></div>
+        <div>
+          <div class="eyebrow">Siga no Instagram</div>
+          <h3>Acompanhe os bastidores da brasa</h3>
+          <div class="handle">@jossimar_churrasqueiro</div>
+        </div>
+      </div>
+      <a class="btn btn-ig" href="https://www.instagram.com/jossimar_churrasqueiro/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff" stroke="none"/></svg> Seguir no Instagram</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="y"></span> Jossimar Davel Menário · Churrasqueiro para eventos</div>
+    <div><a href="https://www.instagram.com/jossimar_churrasqueiro/" target="_blank" rel="noopener">Instagram</a> · <a data-wa href="#">WhatsApp</a></div>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa href="#" aria-label="Fazer orçamento pelo WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.1 1.3 15.2 0 12 0 5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4z"/></svg>
+</a>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <button class="close" aria-label="Fechar">×</button>
+  <button class="prev" aria-label="Anterior">‹</button>
+  <img alt="">
+  <button class="next" aria-label="Próxima">›</button>
+</div>
+
+<script>
+/* ===== CONFIGURAÇÃO ===== */
+const WHATSAPP = "5528999495541";
+const MENSAGEM = "Olá, Jossimar! Vi seu site e gostaria de fazer um orçamento para o meu evento.";
+const HERO = "img/hero.jpg";
+/* Fotos da galeria: arquivo + formato (""= normal, "tall" = alta, "wide" = larga) */
+const FOTOS = [
+  ["img/foto-02.jpg","tall"],["img/foto-01.jpg","wide"],["img/foto-04.jpg","tall"],
+  ["img/foto-03.jpg","wide"],["img/foto-06.jpg",""],
+  ["img/foto-05.jpg","wide"],["img/foto-07.jpg",""],
+];
+
+/* Links do WhatsApp */
+const waUrl = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MENSAGEM)}`;
+document.querySelectorAll("[data-wa]").forEach(a=>{a.href=waUrl;a.target="_blank";a.rel="noopener"});
+document.getElementById("y").textContent = new Date().getFullYear();
+
+/* Foto de fundo do topo (só aplica se o arquivo existir) */
+const hi = new Image(); hi.onload = ()=>document.querySelector(".hero-bg").style.setProperty("--hero-img",`url(${HERO})`); hi.src = HERO;
+
+/* Galeria */
+const gal = document.getElementById("gallery"), loaded = [];
+FOTOS.forEach(([src,cls])=>{
+  const d = document.createElement("div"); d.className = "g-item reveal "+cls;
+  const im = new Image(); im.loading="lazy"; im.alt="Churrasco em evento por Jossimar Davel"; im.src=src;
+  im.onerror = ()=>{ d.classList.add("g-empty"); d.textContent="Foto"; d.style.cursor="default"; };
+  im.onload = ()=>{ loaded.push(src); d.onclick=()=>openLb(src); };
+  d.appendChild(im); gal.appendChild(d);
+});
+
+/* Lightbox */
+const lb = document.getElementById("lb"), lbImg = lb.querySelector("img"); let cur = 0;
+function openLb(src){ cur = loaded.indexOf(src); lbImg.src = src; lb.classList.add("open"); }
+function step(n){ if(!loaded.length) return; cur=(cur+n+loaded.length)%loaded.length; lbImg.src=loaded[cur]; }
+lb.querySelector(".close").onclick=()=>lb.classList.remove("open");
+lb.querySelector(".prev").onclick=e=>{e.stopPropagation();step(-1)};
+lb.querySelector(".next").onclick=e=>{e.stopPropagation();step(1)};
+lb.onclick=e=>{ if(e.target===lb) lb.classList.remove("open"); };
+document.addEventListener("keydown",e=>{ if(!lb.classList.contains("open"))return;
+  if(e.key==="Escape")lb.classList.remove("open"); if(e.key==="ArrowRight")step(1); if(e.key==="ArrowLeft")step(-1); });
+
+/* Topo ao rolar */
+const hd = document.getElementById("top");
+addEventListener("scroll",()=>hd.classList.toggle("scrolled",scrollY>40),{passive:true});
+
+/* Revelar ao rolar */
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+/* Contador */
+document.querySelectorAll("[data-count]").forEach(el=>{
+  const end=+el.dataset.count, t0=performance.now(), dur=1600;
+  (function tick(t){ const p=Math.min(1,(t-t0)/dur); el.textContent=Math.round(end*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(tick); })(t0);
+});
+
+/* Brasas subindo */
+(function(){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c=document.getElementById("embers"), x=c.getContext("2d"); let W,H,ps=[];
+  function rs(){ W=c.width=c.offsetWidth*devicePixelRatio; H=c.height=c.offsetHeight*devicePixelRatio; }
+  rs(); addEventListener("resize",rs);
+  const N = innerWidth<700?35:70;
+  function mk(){ return {x:Math.random()*W, y:H+Math.random()*H*.5, r:(Math.random()*2+.6)*devicePixelRatio, vy:(Math.random()*.8+.4)*devicePixelRatio, vx:(Math.random()-.5)*.4*devicePixelRatio, a:Math.random()*.6+.4, h:Math.random()*30+10}; }
+  for(let i=0;i<N;i++){ const p=mk(); p.y=Math.random()*H; ps.push(p); }
+  (function loop(){
+    x.clearRect(0,0,W,H);
+    ps.forEach((p,i)=>{
+      p.y-=p.vy; p.x+=p.vx+Math.sin(p.y/40)*.3; p.a-=.0015;
+      if(p.y<-10||p.a<=0) ps[i]=mk();
+      x.beginPath(); x.arc(p.x,p.y,p.r,0,Math.PI*2);
+      x.fillStyle=`hsla(${p.h},100%,60%,${p.a})`; x.shadowBlur=12; x.shadowColor=`hsla(${p.h},100%,50%,1)`; x.fill();
+    });
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
+</body>
+</html>
